@@ -1,0 +1,1 @@
+{"data":"nama,kota,harga,tanggal\nBudi, Jakarta ,15000,2026-12-01\nBudi, Jakarta ,15000,2026-12-01\nSari,Bandung,27500,2026-12-02\nAndi,Surabaya,,2026-12-03\n,,,\n","delimiter":"auto","dropEmptyColumns":false,"format":"auto","maxRows":10000,"normalizeHeaders":false,"removeDuplicates":true,"removeEmptyRows":true,"treatMarkersAsEmpty":false,"trimWhitespace":true}
