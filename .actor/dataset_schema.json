@@ -1,0 +1,11 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "description": "One cleaned row. Column names and value types come from the user's input data, so properties are dynamic.",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+    }
+}

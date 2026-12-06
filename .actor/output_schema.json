@@ -1,0 +1,31 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of the CSV & JSON Cleaner + Profiler",
+    "description": "Cleaned rows in the dataset, plus a cleaning summary, column profiles, and cleaned CSV in the key-value store",
+    "properties": {
+        "dataset": {
+            "type": "string",
+            "title": "Cleaned rows",
+            "description": "Dataset containing one item per cleaned row, with columns from the input data",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "keyValueStore": {
+            "type": "string",
+            "title": "Report and cleaned CSV",
+            "description": "Key-value store containing the OUTPUT summary record and the cleaned.csv record",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Cleaning summary and column profiles",
+            "description": "OUTPUT record with row counts, warnings, and per-column quality profiles",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        },
+        "cleanedCsv": {
+            "type": "string",
+            "title": "Cleaned CSV",
+            "description": "cleaned.csv record with the cleaned rows as CSV text",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/cleaned.csv"
+        }
+    }
+}

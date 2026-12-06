@@ -1,1 +1,23 @@
-{"actorSpecification":1,"categories":["AUTOMATION","DEVELOPER_TOOLS"],"defaultRunOptions":{"build":"latest","memoryMbytes":512,"timeoutSecs":300},"description":"Paste CSV or JSON text and get cleaned rows (trimmed, empty rows and duplicates removed) plus a per-column profile: inferred type, empty count, unique values, and numeric min/max/mean/median/sum. No scraping, only processes data you provide.","dockerfile":"../Dockerfile","input":"./input_schema.json","name":"csv-json-cleaner-profiler","title":"CSV & JSON Cleaner + Profiler","version":"0.1.0"}
+{
+    "actorSpecification": 1,
+    "name": "csv-json-cleaner-profiler",
+    "title": "CSV & JSON Cleaner + Profiler",
+    "version": "0.1.0",
+    "description": "Paste CSV or JSON text and get cleaned rows (trimmed, empty rows and duplicates removed) plus a per-column profile: inferred type, empty count, unique values, and numeric min/max/mean/median/sum. No scraping, only processes data you provide.",
+    "categories": [
+        "AUTOMATION",
+        "DEVELOPER_TOOLS"
+    ],
+    "dockerfile": "../Dockerfile",
+    "inputSchema": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json",
+        "keyValueStore": "./key_value_store_schema.json"
+    },
+    "defaultRunOptions": {
+        "build": "latest",
+        "memoryMbytes": 512,
+        "timeoutSecs": 300
+    }
+}

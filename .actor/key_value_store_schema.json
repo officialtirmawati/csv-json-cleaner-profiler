@@ -1,0 +1,226 @@
+{
+    "actorKeyValueStoreSchemaVersion": 1,
+    "title": "Cleaning report and cleaned CSV",
+    "description": "Summary with per-column profiles, and the cleaned data as CSV text",
+    "collections": {
+        "output": {
+            "title": "Cleaning summary and column profiles",
+            "description": "JSON record with the cleaning summary and per-column quality profiles",
+            "key": "OUTPUT",
+            "contentTypes": [
+                "application/json"
+            ],
+            "jsonSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "type": "object",
+                "description": "Cleaning summary and per-column quality profiles",
+                "properties": {
+                    "summary": {
+                        "type": "object",
+                        "description": "Row and column counts for the cleaning run",
+                        "properties": {
+                            "inputRows": {
+                                "type": "integer",
+                                "description": "Number of rows in the input before cleaning",
+                                "nullable": true,
+                                "example": 4
+                            },
+                            "outputRows": {
+                                "type": "integer",
+                                "description": "Number of cleaned rows written to the dataset",
+                                "nullable": true,
+                                "example": 2
+                            },
+                            "removedEmptyRows": {
+                                "type": "integer",
+                                "description": "Number of fully empty rows removed",
+                                "nullable": true,
+                                "example": 1
+                            },
+                            "removedDuplicateRows": {
+                                "type": "integer",
+                                "description": "Number of exact duplicate rows removed",
+                                "nullable": true,
+                                "example": 1
+                            },
+                            "columns": {
+                                "type": "array",
+                                "description": "Column names in the cleaned output, in order",
+                                "nullable": true,
+                                "example": [
+                                    "nama",
+                                    "kota",
+                                    "harga"
+                                ],
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "columnCount": {
+                                "type": "integer",
+                                "description": "Number of columns in the cleaned output",
+                                "nullable": true,
+                                "example": 3
+                            },
+                            "droppedEmptyColumns": {
+                                "type": "array",
+                                "description": "Columns dropped because they were empty in every row",
+                                "nullable": true,
+                                "example": [],
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "warnings": {
+                                "type": "array",
+                                "description": "Non-fatal warnings produced while cleaning",
+                                "nullable": true,
+                                "example": [],
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "required": [],
+                        "additionalProperties": true,
+                        "nullable": true,
+                        "example": {
+                            "inputRows": 4,
+                            "outputRows": 2,
+                            "removedEmptyRows": 1,
+                            "removedDuplicateRows": 1,
+                            "columns": [
+                                "nama",
+                                "kota",
+                                "harga"
+                            ],
+                            "columnCount": 3,
+                            "droppedEmptyColumns": [],
+                            "warnings": []
+                        }
+                    },
+                    "columnProfiles": {
+                        "type": "object",
+                        "description": "Quality profile per output column, keyed by column name",
+                        "additionalProperties": {
+                            "type": "object",
+                            "description": "Profile of one column",
+                            "properties": {
+                                "inferredType": {
+                                    "type": "string",
+                                    "description": "Inferred column type: empty, boolean, integer, number, date, or string",
+                                    "nullable": true,
+                                    "example": "integer",
+                                    "enum": [
+                                        "empty",
+                                        "boolean",
+                                        "integer",
+                                        "number",
+                                        "date",
+                                        "string"
+                                    ]
+                                },
+                                "nonEmpty": {
+                                    "type": "integer",
+                                    "description": "Number of non-empty values in the column",
+                                    "nullable": true,
+                                    "example": 2
+                                },
+                                "empty": {
+                                    "type": "integer",
+                                    "description": "Number of empty values in the column",
+                                    "nullable": true,
+                                    "example": 0
+                                },
+                                "emptyPercent": {
+                                    "type": "number",
+                                    "description": "Percentage of empty values in the column",
+                                    "nullable": true,
+                                    "example": 0
+                                },
+                                "uniqueValues": {
+                                    "type": "integer",
+                                    "description": "Number of distinct non-empty values in the column",
+                                    "nullable": true,
+                                    "example": 2
+                                },
+                                "min": {
+                                    "type": "number",
+                                    "description": "Minimum value, present for numeric columns",
+                                    "nullable": true,
+                                    "example": 15000
+                                },
+                                "max": {
+                                    "type": "number",
+                                    "description": "Maximum value, present for numeric columns",
+                                    "nullable": true,
+                                    "example": 27500
+                                },
+                                "mean": {
+                                    "type": "number",
+                                    "description": "Mean value, present for numeric columns",
+                                    "nullable": true,
+                                    "example": 21250
+                                },
+                                "median": {
+                                    "type": "number",
+                                    "description": "Median value, present for numeric columns",
+                                    "nullable": true,
+                                    "example": 21250
+                                },
+                                "sum": {
+                                    "type": "number",
+                                    "description": "Sum of values, present for numeric columns",
+                                    "nullable": true,
+                                    "example": 42500
+                                }
+                            },
+                            "required": [],
+                            "additionalProperties": true,
+                            "nullable": true,
+                            "example": {
+                                "inferredType": "integer",
+                                "nonEmpty": 2,
+                                "empty": 0,
+                                "emptyPercent": 0,
+                                "uniqueValues": 2,
+                                "min": 15000,
+                                "max": 27500,
+                                "mean": 21250,
+                                "median": 21250,
+                                "sum": 42500
+                            }
+                        },
+                        "required": [],
+                        "nullable": true,
+                        "example": {
+                            "harga": {
+                                "inferredType": "integer",
+                                "nonEmpty": 2,
+                                "empty": 0,
+                                "emptyPercent": 0,
+                                "uniqueValues": 2,
+                                "min": 15000,
+                                "max": 27500,
+                                "mean": 21250,
+                                "median": 21250,
+                                "sum": 42500
+                            }
+                        }
+                    }
+                },
+                "required": [],
+                "additionalProperties": true
+            }
+        },
+        "cleanedCsv": {
+            "title": "Cleaned CSV",
+            "description": "The cleaned rows rendered as CSV text with a header row",
+            "key": "cleaned.csv",
+            "contentTypes": [
+                "text/plain",
+                "text/csv"
+            ]
+        }
+    }
+}
